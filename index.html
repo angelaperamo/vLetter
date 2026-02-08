@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Letter ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #ffccd5);
+    overflow-x: hidden;
+    overflow-y: hidden;
+    text-align: center;
+    height: 100vh;
+}
+
+/* Login overlay */
+.overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.85);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+    padding:20px;
+}
+
+.login-box {
+    background: rgba(255, 182, 193,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.login-box h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.8em;
+    color: #ff4b5c;
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    width: 90%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    margin: 15px 0;
+    font-size: 1em;
+}
+
+button {
+    padding: 12px 20px;
+    border:none;
+    border-radius:10px;
+    background-color: #ff4b5c;
+    color:white;
+    cursor:pointer;
+    width: 90%;
+    transition: 0.3s;
+}
+
+button:hover { background-color: #ff1f4b; }
+
+.error { color:#ff1f4b; font-weight:bold; margin-top:10px; }
+
+/* Envelope container */
+.envelope {
+    display: none;
+    position: relative;
+    margin: 50px auto;
+    width: 90%;
+    max-width: 400px;
+    perspective: 800px;
+}
+
+/* Envelope back */
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 280px;
+    background: #ffe6f0;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    z-index: 1;
+}
+
+/* Flap */
+.envelope-flap {
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background: #ffb6c1;
+    top: 0;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+/* Letter content */
+.letter-content {
+    position: relative;
+    width: 100%;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffd6e0);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 4;
+    color: #800020;
+}
+
+.letter-content h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2em;
+    color: #ff4b5c;
+    margin-bottom: 15px;
+}
+
+.letter-content p {
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+/* Floating hearts */
+.floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff4b5c;
+    animation: floatUp 3s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity:0; }
+}
+
+/* Burst hearts */
+@keyframes burst {
+    0% { transform: scale(0); opacity:1; }
+    100% { transform: scale(2); opacity:0; }
+}
+
+.burst-heart {
+    position: absolute;
+    color: #ff4b5c;
+    font-size: 20px;
+    animation: burst 0.6s forwards;
+    pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Login overlay -->
+<div class="overlay" id="overlay">
+    <div class="login-box">
+        <h1>❤️ Hi baby ❤️</h1>
+        <p>Enter your name to open the letter:</p>
+        <input type="text" id="nameInput" placeholder="Your name here">
+        <button onclick="checkName()">Open</button>
+        <p id="errorMsg" class="error"></p>
+    </div>
+</div>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope">
+    <div class="envelope-back"></div>
+    <div class="envelope-flap" id="flap"></div>
+    <div class="letter-content" id="letterContent">
+        <h2>To My baby ❤️</h2>
+        <p>
+            Happy Valentine's Day, babyy! Gusto ko lang bigyan ka ng assurance na di na kita iiwan kasi nag‑intay ako ng 19 years para mahanap ka, kaya hindi ko na kayang mawala ka sa akin habang buhay. <br><br>
+            Gusto ko ikaw lagi ang kasama kong manood ng series kahit unahan mo pa ko. Gusto kong nalalaman ang kwento mo araw-araw, masaya man yan, pagod at kahit tahimik ka lang basta ramdam ko ang presensya mo. <br><br>
+            Thank you kasi di ko na nararamdaman na mag-isa ako, kahit anong mangyari alam kong may kasama ako. Baby sobrang swerte ko na sayo kasi ramdam kong love na love mo ko tapos ang ganda ganda mo pa, para akong nanalo sa lotto. <br><br>
+            Sorry po kung paminsan may nagagawa ako na ikinagagalit mo, naiinis din ako sa sarili ko kapag may mali akong nagawa kasi ayokong nasasaktan kita pero nagagawa ko parin, kaya di ako magsasawang magsorry sayo kapag alam kong mali talaga ako.<br><br>
+            Sobrang proud na proud ako sayo baby, sa lahat ng bagay na gusto mo, ako ang pinakaunang susuporta sayo basta alam kong makabubuti sayo. <br><br>
+            Alam kong hindi madali ang sitwasyon natin. Hindi natin alam kung ano mangyayari kapag nalaman ng pamilya natin ang tungkol satin pero alam kong kakayanin natin yon, basta walang bibitaw satng dalwa.<br><br>
+            Kahit mahuli pa ko nina mama, ihahatid at sundo parin kita palagi, lagi kong gagawan ng paraan ang lahat ng bagay para sayo.<br><br>
+            I love you babyyy!! Naisip ko lang na gawan ka ng letter pero hindi sa papel para di mo na kelangan itago sa kwarto mo. <br>
+            
+        </p>
+    </div>
+</div>
+
+<script>
+// Name check
+function checkName() {
+    const correctName = "Princes Jean F. Maramot";
+    const input = document.getElementById("nameInput").value.trim();
+    const overlay = document.getElementById("overlay");
+    const envelope = document.getElementById("envelope");
+    const flap = document.getElementById("flap");
+    const errorMsg = document.getElementById("errorMsg");
+
+    if(input === correctName){
+        overlay.style.display = "none";
+        envelope.style.display = "block";
+        createFloatingHearts();
+
+        setTimeout(() => {
+            flap.style.transform = 'rotateX(-180deg)';
+            createBurstHearts();
+        }, 500);
+    } else {
+        errorMsg.textContent = "You're not my girlfriend!";
+    }
+}
+
+// Floating hearts
+function createFloatingHearts(){
+    setInterval(()=>{
+        const heart = document.createElement('div');
+        heart.className='floating-heart';
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (15 + Math.random()*25) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),4000);
+    }, 500);
+}
+
+// Burst hearts on envelope open
+function createBurstHearts(){
+    for(let i=0; i<15; i++){
+        const heart = document.createElement('div');
+        heart.className='burst-heart';
+        heart.textContent = '💖';
+        heart.style.left = (window.innerWidth/2 + (Math.random()*200-100)) + 'px';
+        heart.style.top = (window.innerHeight/2 + (Math.random()*50-25)) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),600);
+    }
+}
+</script>
+</body>
+</html>
